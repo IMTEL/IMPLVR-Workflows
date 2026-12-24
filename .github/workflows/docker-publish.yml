@@ -30,7 +30,7 @@ on:
         required: false
       buildargs:
         type: string
-        description: A delimited string with each argument
+        description: A delimited string with each argument with its own line
         default: |
 
         required: false
