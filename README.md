@@ -8,7 +8,7 @@ Currently the following workflows are created:
 
 Refer to each individual file or the github action plugin for the parameters needed to set it up  
 
-To use them, create a workflow in your repository and link to them as a action, as following
+To use them, create a workflow in your repository and link to them as a action, as follows:
 
 ```yaml
 jobs:
