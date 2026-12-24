@@ -6,21 +6,33 @@ on:
   workflow_call:
     secrets:
       HARBOR_TOKEN:
+        description: Accesstoken used to login to the registry
         required: true
       HARBOR_USER:
+        description: Username used to login to the registry
         required: true
     inputs:
       registry:
         type: string
+        description: URL to the registry, defaults to the harbor registry for IPLVR
         default: registry.iplvr.it.ntnu.no
       project:
         type: string
+        description: The project within harbor that the image should be under
         default: ragdoll
       image_name:
         type: string
+        description: The name of the image
         required: true
       version:
         type: string
+        description: A custom tag that can be specified trough the version of the project
+        required: false
+      buildargs:
+        type: string
+        description: A delimited string with each argument
+        default: |
+
         required: false
 
 # Push only when the registry login is configured. Without HARBOR_USER and HARBOR_TOKEN
@@ -94,7 +106,9 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
+          build-args: ${{inputs.buildargs}}
           cache-to: type=gha,mode=max
+
 
       # Sign the resulting Docker image digest except on PRs.
       # This will only write to the public Rekor transparency log when the Docker
